@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
 import { client } from "@/sanity/client";
 import { HOME_QUERY } from "@/sanity/queries";
 import type { ArticleCard as ArticleCardData, CategoryRef } from "@/sanity/types";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   const { featured, categories } = await client.fetch<{
