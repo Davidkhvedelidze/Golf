@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import { ARTICLE_REDIRECTS } from "./lib/redirects";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return ARTICLE_REDIRECTS;
+  },
   images: {
     remotePatterns: [
       {
